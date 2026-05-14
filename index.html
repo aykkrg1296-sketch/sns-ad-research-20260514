@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SNSタイプ診断 縦型広告リサーチ 2026-05-14</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18202a;
+      --muted: #667085;
+      --line: #d9e0e8;
+      --paper: #fbfcf7;
+      --panel: #ffffff;
+      --mint: #d9f0df;
+      --green: #14724b;
+      --blue: #274c77;
+      --rose: #b54766;
+      --amber: #92630f;
+      --lav: #e6ddff;
+      --shadow: 0 18px 48px rgba(33, 45, 60, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    a { color: var(--blue); }
+
+    .hero {
+      padding: 48px 28px 28px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(110deg, rgba(217, 240, 223, 0.88), rgba(255, 255, 255, 0.7)),
+        url("https://assets.douga-pro.com/shorts/QXmumOJBDqk/thumbnail.webp") center / cover;
+      min-height: 420px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hero-inner {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      gap: 28px;
+      align-items: end;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1.05;
+      letter-spacing: 0;
+      max-width: 900px;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 760px;
+      font-size: 16px;
+      color: #263241;
+    }
+
+    .hero-meta {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(24, 32, 42, 0.12);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-meta strong {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hero-meta span {
+      display: block;
+      margin-top: 4px;
+      font-size: 15px;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 34px auto 56px;
+    }
+
+    section {
+      margin: 0 0 34px;
+    }
+
+    h2 {
+      font-size: 28px;
+      line-height: 1.25;
+      margin: 0 0 16px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      font-size: 18px;
+      margin: 0 0 10px;
+      letter-spacing: 0;
+    }
+
+    .note {
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fffdf2;
+      color: #3d3320;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .summary-card,
+    .pattern,
+    .recommend,
+    .creative-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(25, 32, 42, 0.06);
+    }
+
+    .summary-card {
+      padding: 18px;
+    }
+
+    .summary-card .num {
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .summary-card .label {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .pattern-grid,
+    .recommend-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .pattern,
+    .recommend {
+      padding: 18px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #eef4f8;
+      color: #2d465b;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tag.green { background: var(--mint); color: var(--green); }
+    .tag.rose { background: #ffe3ea; color: var(--rose); }
+    .tag.amber { background: #fff0cb; color: var(--amber); }
+    .tag.lav { background: var(--lav); color: #5b3ba6; }
+
+    .creative-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .creative-card {
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+    }
+
+    .thumb {
+      min-height: 100%;
+      background: #e8edf2;
+      position: relative;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .rank {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(24, 32, 42, 0.88);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .creative-body {
+      padding: 20px 22px 22px;
+    }
+
+    .creative-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .creative-title {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    .metric {
+      min-width: 170px;
+      text-align: right;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 24px;
+      color: var(--green);
+      line-height: 1.15;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .box {
+      border: 1px solid #e3e8ef;
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #fbfdff;
+    }
+
+    .box p,
+    .pattern p,
+    .recommend p {
+      margin: 0;
+      color: #334155;
+      font-size: 14px;
+    }
+
+    .script {
+      margin: 14px 0 0;
+      padding: 14px;
+      border-radius: 8px;
+      background: #f5f8ed;
+      border: 1px solid #dce8c6;
+    }
+
+    .script ol {
+      margin: 8px 0 0;
+      padding-left: 22px;
+    }
+
+    .script li {
+      margin: 3px 0;
+      font-size: 14px;
+    }
+
+    .links {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .matrix {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .matrix th,
+    .matrix td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    .matrix th {
+      background: #edf5ee;
+      color: #203226;
+      font-size: 13px;
+    }
+
+    .matrix tr:last-child td { border-bottom: 0; }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner,
+      .creative-card,
+      .columns,
+      .summary-grid,
+      .pattern-grid,
+      .recommend-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 560px;
+        padding: 36px 18px 22px;
+      }
+
+      .creative-head {
+        display: block;
+      }
+
+      .metric {
+        text-align: left;
+        margin-top: 12px;
+      }
+
+      .thumb img {
+        min-height: 300px;
+        max-height: 440px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>SNSタイプ診断 縦型ショート広告リサーチ</h1>
+        <p>動画広告分析Proで、転職・求人・副業・フリーランス育成領域の「オーガニック風」縦型動画を調査。売れている判定は直近30日の推定広告費増分 <strong>cost_difference</strong> を基準にし、SNSタイプ診断の新規ショート広告へ転用しやすい順に読み解いています。</p>
+      </div>
+      <aside class="hero-meta">
+        <strong>調査日</strong>
+        <span>2026-05-14</span>
+        <strong>データ範囲</strong>
+        <span>to_date 2026-05-13 / interval 30日</span>
+        <strong>対象</strong>
+        <span>縦型・動画・Shorts中心。テレビCM風や横長バナーは除外。</span>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>一言でいうと</h2>
+      <div class="note">
+        今強いのは「すごい実績を見せる広告」より、最初に生活の小さな違和感を置いて、すぐに「診断・アプリ・無料相談」で解決できると見せる広告です。SNSタイプ診断なら、自己理解をエンタメ化しつつ、最後は「あなたに合うSNSの戦い方が1分でわかる」に寄せるのが相性よさそうです。
+      </div>
+    </section>
+
+    <section>
+      <h2>今回見えた勝ち筋</h2>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="num">7/10</div>
+          <div class="label">診断・質問回答・アプリ操作など「自分ごと化」の導線あり</div>
+        </div>
+        <div class="summary-card">
+          <div class="num">15-55秒</div>
+          <div class="label">短尺でも、悩みからCTAまで1本で完結させる</div>
+        </div>
+        <div class="summary-card">
+          <div class="num">1人称</div>
+          <div class="label">「私/俺が変わった」形式が特に強い。ナレーションだけでも成立</div>
+        </div>
+        <div class="summary-card">
+          <div class="num">数字</div>
+          <div class="label">月収、時給、PayPay残高、求人数など、見てすぐ理解できる証拠を置く</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>台本トレンド</h2>
+      <div class="pattern-grid">
+        <article class="pattern">
+          <h3>悩みの代弁から入る</h3>
+          <p>「転職って不安」「接客業辞めたい」「今の仕事しんどい」など、本人が言いにくい不安を最初の1秒で言語化する。</p>
+          <div class="tag-row"><span class="tag green">共感フック</span><span class="tag">自分ごと</span></div>
+        </article>
+        <article class="pattern">
+          <h3>生活の損を見せる</h3>
+          <p>「レシート捨ててるの？」「時給1500円って高くない？」のように、日常の小さな見落としを損として見せる。</p>
+          <div class="tag-row"><span class="tag amber">もったいない</span><span class="tag">会話型</span></div>
+        </article>
+        <article class="pattern">
+          <h3>診断で未来を接続する</h3>
+          <p>「1分ポチポチ」「18問に答えるだけ」で、向いている仕事やスキルがわかり、次の行動に進める構成が多い。</p>
+          <div class="tag-row"><span class="tag lav">診断導線</span><span class="tag">無料相談</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>上位10本の解析</h2>
+      <div class="creative-list">
+        <article class="creative-card">
+          <div class="thumb"><span class="rank">1</span><img src="https://assets.douga-pro.com/shorts/Q_kwNs7ZrrI/thumbnail.webp" alt="リクルートエージェント広告サムネイル"></div>
+          <div class="creative-body">
+            <div class="creative-head">
+              <div>
+                <h3 class="creative-title">リクルートエージェント | 不安をほどく15秒</h3>
+                <div class="tag-row"><span class="tag green">転職</span><span class="tag rose">共感</span><span class="tag">Shorts</span></div>
+              </div>
+              <div class="metric"><strong>25,039,093</strong>cost_difference</div>
+            </div>
+            <div class="columns">
+              <div class="box"><h3>フック</h3><p>「転職って不安になりますよね」から入り、視聴者の抵抗感を先に受け止める。</p></div>
+              <div class="box"><h3>素材</h3><p>縦型、15秒、ブランド公式。素材はシンプルで、声と字幕で不安解消を伝えるタイプ。</p></div>
+            </div>
+            <div class="script"><h3>台本の流れ</h3><ol><li>不安の代弁</li><li>「でも大丈夫」と安心を置く</li><li>話すだけで企業が見つかる</li><li>ブランド名で締める</li></ol></div>
+            <div class="box"><h3>SNSタイプ診断への転用</h3><p>「SNS発信って、何から始めればいいか不安ですよね。でも大丈夫。質問に答えるだけで、あなたが伸びやすい発信タイプがわかります。」のように、そのまま診断導線に変換しやすい。</p></div>
+            <div class="links"><a href="https://www.youtube.com/watch?v=Q_kwNs7ZrrI">広告を見る</a><a href="https://www.r-agent.com/">遷移先LP</a></div>
+          </div>
+        </article>
+
+        <article class="creative-card">
+          <div class="thumb"><span class="rank">2</span><img src="https://assets.douga-pro.com/shorts/Rsp7u66V1d8/thumbnail.webp" alt="レシチャレ広告サムネイル"></div>
+          <div class="creative-body">
+            <div class="creative-head">
+              <div>
+                <h3 class="creative-title">レシチャレ | レシートを捨てる損フック</h3>
+                <div class="tag-row"><span class="tag amber">副業</span><span class="tag">日常損</span><span class="tag">Shorts</span></div>
+              </div>
+              <div class="metric"><strong>15,549,069</strong>cost_difference</div>
+            </div>
+            <div class="columns">
+              <div class="box"><h3>フック</h3><p>「レシート取るの少し手間だけど、PayPayこんなに貯まるの知ってた？」</p></div>
+              <div class="box"><h3>素材</h3><p>スマホ画面、レシート撮影、ポイント残高。手元・画面録画・実績表示で成立。</p></div>
+            </div>
+            <div class="script"><h3>台本の流れ</h3><ol><li>面倒だけど得する行動を提示</li><li>アプリ操作を3ステップで見せる</li><li>貯まったポイントを実績として見せる</li><li>無料だから今すぐ、で締める</li></ol></div>
+            <div class="box"><h3>SNSタイプ診断への転用</h3><p>「投稿を頑張ってるのに、伸びない理由をそのまま放置してない？」という損フックにできる。診断結果画面やタイプカードをスマホ画面で見せると強い。</p></div>
+            <div class="links"><a href="https://www.youtube.com/watch?v=Rsp7u66V1d8">広告を見る</a><a href="https://apps.apple.com/jp/app/id1624606445">遷移先LP</a></div>
+          </div>
+        </article>
+
+        <article class="creative-card">
+          <div class="thumb"><span class="rank">3</span><img src="https://assets.douga-pro.com/shorts/8wKZU9tbPCI/thumbnail.webp" alt="ギガバイト広告サムネイル"></div>
+          <div class="creative-body">
+            <div class="creative-head">
+              <div>
+                <h3 class="creative-title">ギガバイト | 街頭インタビュー風</h3>
+                <div class="tag-row"><span class="tag green">求人</span><span class="tag rose">会話型</span><span class="tag">Shorts</span></div>
+              </div>
+              <div class="metric"><strong>13,805,538</strong>cost_difference</div>
+            </div>
+            <div class="columns">
+              <div class="box"><h3>フック</h3><p>「お兄さん時給を教えてください」から始まり、聞きたくなる会話で止める。</p></div>
+              <div class="box"><h3>素材</h3><p>インタビュー、街中、会話字幕、時給/日給などの数字。広告感を薄めやすい素材。</p></div>
+            </div>
+            <div class="script"><h3>台本の流れ</h3><ol><li>街頭質問</li><li>相手の現状を聞く</li><li>「もっといい方法ある」とギャップを出す</li><li>アプリ名とレア求人で理由づけ</li></ol></div>
+            <div class="box"><h3>SNSタイプ診断への転用</h3><p>「SNS何タイプですか？」「え、まだ知らないんですか？」の街頭インタビュー風が作れる。タイプ名を画面に出して、診断結果の話題性を見せるのがよさそう。</p></div>
+            <div class="links"><a href="https://www.youtube.com/watch?v=8wKZU9tbPCI">広告を見る</a><a href="https://apps.apple.com/jp/app/id6467689915">遷移先LP</a></div>
+          </div>
+        </article>
+
+        <article class="creative-card">
+          <div class="thumb"><span class="rank">4</span><img src="https://assets.douga-pro.com/shorts/FV4szi4iwws/thumbnail.webp" alt="ウェブフリ広告サムネイル"></div>
+          <div class="creative-body">
+            <div class="creative-head">
+              <div>
+                <h3 class="creative-title">ウェブフリ | ノースキルから人生逆転</h3>
+                <div class="tag-row"><span class="tag lav">フリーランス育成</span><span class="tag">診断</span><span class="tag">Shorts</span></div>
+              </div>
+              <div class="metric"><strong>6,430,772</strong>cost_difference</div>
+            </div>
+            <div class="columns">
+              <div class="box"><h3>フック</h3><p>「ノースキルの俺、副業始めたら3ヶ月後には月20万」という強い未来提示。</p></div>
+              <div class="box"><h3>素材</h3><p>生活改善のBロール、収入字幕、ビフォーアフター、診断画面の想起。</p></div>
+            </div>
+            <div class="script"><h3>台本の流れ</h3><ol><li>成果を先出し</li><li>自由な生活を具体化</li><li>過去のしんどさを回想</li><li>診断で向いているスキルがわかった</li><li>専属コーチで安心化</li></ol></div>
+            <div class="box"><h3>SNSタイプ診断への転用</h3><p>「ノースキルでも、自分のSNSの武器がわかれば戦い方が変わる」という橋渡しが可能。誇大な収益より、発信スタイルの迷い解消に寄せるとブランドに合う。</p></div>
+            <div class="links"><a href="https://www.youtube.com/watch?v=FV4szi4iwws">広告を見る</a><a href="https://webfree-lp.com/house-lp30a/ytsh-b/">遷移先LP</a></div>
+          </div>
+        </article>
+
+        <article class="creative-card">
+          <div class="thumb"><span class="rank">5</span><img src="https://assets.douga-pro.com/shorts/1l54SrwL24w/thumbnail.webp" alt="レシチャレ別広告サムネイル"></div>
+          <div class="creative-body">
+            <div class="creative-head">
+              <div>
+                <h3 class="creative-title">レシチャレ | 「捨ててるの？」問いかけ型</h3>
+                <div class="tag-row"><span class="tag amber">副業</span><span class="tag">問いかけ</span><span class="tag">Shorts</span></div>
+              </div>
+              <div class="metric"><strong>6,226,246</strong>cost_difference</div>
+            </div>
+            <div class="columns">
+              <div class="box"><h3>フック</h3><p>「マイバッグで節約してるのに、そのレシートは捨ててるの？」</p></div>
+              <div class="box"><h3>素材</h3><p>日常行動の手元、アプリ画面、交換先の特典。難しい撮影なしで量産向き。</p></div>
+            </div>
+            <div class="script"><h3>台本の流れ</h3><ol><li>節約している人へのツッコミ</li><li>レシートがポイントになると提示</li><li>操作手順を短く説明</li><li>自分の残高で証拠化</li></ol></div>
+            <div class="box"><h3>SNSタイプ診断への転用</h3><p>「毎日投稿してるのに、自分の勝ちパターンは捨ててない？」のように、努力している人に刺す。質問形式はSNS診断と相性が高い。</p></div>
+            <div class="links"><a href="https://www.youtube.com/watch?v=1l54SrwL24w">広告を見る</a><a href="https://apps.apple.com/jp/app/id1624606445">遷移先LP</a></div>
+          </div>
+        </article>
+
+        <article class="creative-card">
+          <div class="thumb"><span class="rank">6</span><img src="https://assets.douga-pro.com/shorts/jaELuBR5I5I/thumbnail.webp" alt="ウェブフリ広告2サムネイル"></div>
+          <div class="creative-body">
+            <div class="creative-head">
+              <div>
+                <h3 class="creative-title">ウェブフリ | やらないと損です型</h3>
+                <div class="tag-row"><span class="tag lav">フリーランス育成</span><span class="tag rose">煽り強め</span><span class="tag">Shorts</span></div>
+              </div>
+              <div class="metric"><strong>5,699,088</strong>cost_difference</div>
+            </div>
+            <div class="columns">
+              <div class="box"><h3>フック</h3><p>「ノースキルだけど副業したい人、これやらないと損します」</p></div>
+              <div class="box"><h3>素材</h3><p>収入の数字、在宅生活、趣味に課金できる未来、社畜時代の対比。</p></div>
+            </div>
+            <div class="script"><h3>台本の流れ</h3><ol><li>対象者を指名</li><li>成果の数字</li><li>生活の変化</li><li>過去のつらさ</li><li>診断と無料相談</li></ol></div>
+            <div class="box"><h3>SNSタイプ診断への転用</h3><p>「SNSを伸ばしたい人、自分の発信タイプ知らないと損です」は強い。ただし煽りすぎると診断の世界観が軽くなるので、言い方は少し柔らかくする。</p></div>
+            <div class="links"><a href="https://www.youtube.com/watch?v=jaELuBR5I5I">広告を見る</a><a href="https://webfree-lp.com/house-lp30a/ytsh-c/">遷移先LP</a></div>
+          </div>
+        </article>
+
+        <article class="creative-card">
+          <div class="thumb"><span class="rank">7</span><img src="https://assets.douga-pro.com/shorts/Iz37eeBmofQ/thumbnail.webp" alt="Powl広告サムネイル"></div>
+          <div class="creative-body">
+            <div class="creative-head">
+              <div>
+                <h3 class="creative-title">Powl | 歩くだけで得するミニ実演</h3>
+                <div class="tag-row"><span class="tag amber">副業</span><span class="tag">簡単さ</span><span class="tag">Shorts</span></div>
+              </div>
+              <div class="metric"><strong>4,519,729</strong>cost_difference</div>
+            </div>
+            <div class="columns">
+              <div class="box"><h3>フック</h3><p>「歩くだけでPayPayが稼げるアプリがあるって知ってた？」</p></div>
+              <div class="box"><h3>素材</h3><p>歩く、アプリ画面、交換先の画面。使い方を視覚で説明する省エネ構成。</p></div>
+            </div>
+            <div class="script"><h3>台本の流れ</h3><ol><li>意外なベネフィット</li><li>アプリを入れるだけ</li><li>歩数でポイント</li><li>交換できる未来</li><li>無料CTA</li></ol></div>
+            <div class="box"><h3>SNSタイプ診断への転用</h3><p>「答えるだけで、自分のSNSの勝ち筋がわかる」へ変換できる。手順の簡単さを画面録画で見せるのが重要。</p></div>
+            <div class="links"><a href="https://www.youtube.com/watch?v=Iz37eeBmofQ">広告を見る</a><a href="https://apps.apple.com/jp/app/id1274420455">遷移先LP</a></div>
+          </div>
+        </article>
+
+        <article class="creative-card">
+          <div class="thumb"><span class="rank">8</span><img src="https://assets.douga-pro.com/shorts/1y6B1EWGmkY/thumbnail.webp" alt="プレックスジョブ広告サムネイル"></div>
+          <div class="creative-body">
+            <div class="creative-head">
+              <div>
+                <h3 class="creative-title">プレックスジョブ | 向いている人の特徴3選</h3>
+                <div class="tag-row"><span class="tag green">転職</span><span class="tag lav">3選</span><span class="tag">Shorts</span></div>
+              </div>
+              <div class="metric"><strong>3,601,736</strong>cost_difference</div>
+            </div>
+            <div class="columns">
+              <div class="box"><h3>フック</h3><p>「実は工場勤務に向いている人の特徴3選」</p></div>
+              <div class="box"><h3>素材</h3><p>箇条書き字幕、職場イメージ、30秒登録のCTA。ランキング/診断と相性が良い。</p></div>
+            </div>
+            <div class="script"><h3>台本の流れ</h3><ol><li>向いている人を宣言</li><li>特徴を3つ出す</li><li>専門求人の安心感</li><li>簡単登録で締める</li></ol></div>
+            <div class="box"><h3>SNSタイプ診断への転用</h3><p>「実はSNSで伸びる人の特徴3選」や「あなたが裏方タイプかもしれない特徴3選」に展開しやすい。16タイプの各タイプ別ショートにも向く。</p></div>
+            <div class="links"><a href="https://www.youtube.com/watch?v=1y6B1EWGmkY">広告を見る</a><a href="https://lp.driverjob.jp/maker/102/standard_pm2_s5/">遷移先LP</a></div>
+          </div>
+        </article>
+
+        <article class="creative-card">
+          <div class="thumb"><span class="rank">9</span><img src="https://assets.douga-pro.com/shorts/eMX4f_0eyYg/thumbnail.webp" alt="キャリドラ広告サムネイル"></div>
+          <div class="creative-body">
+            <div class="creative-head">
+              <div>
+                <h3 class="creative-title">キャリドラ | 適職診断から理想条件へ</h3>
+                <div class="tag-row"><span class="tag green">転職</span><span class="tag lav">適職診断</span><span class="tag">Shorts</span></div>
+              </div>
+              <div class="metric"><strong>3,525,793</strong>cost_difference</div>
+            </div>
+            <div class="columns">
+              <div class="box"><h3>フック</h3><p>「接客業辞めたい人は全員適職診断やった方がいい」</p></div>
+              <div class="box"><h3>素材</h3><p>悩む人物、診断イメージ、理想条件の字幕。在宅・土日休み・給与UPを列挙。</p></div>
+            </div>
+            <div class="script"><h3>台本の流れ</h3><ol><li>対象者を強く指名</li><li>診断で向いている職種がわかる</li><li>理想の生活条件を提示</li><li>プロサポートで安心</li><li>無料相談CTA</li></ol></div>
+            <div class="box"><h3>SNSタイプ診断への転用</h3><p>一番近い型。「発信が苦しい人はSNSタイプ診断やった方がいい。自分の性格・武器・向いてる発信スタイルがわかる」にできる。</p></div>
+            <div class="links"><a href="https://www.youtube.com/watch?v=eMX4f_0eyYg">広告を見る</a><a href="https://careerdrive.jp/lp/05ad/ylhdt1114/">遷移先LP</a></div>
+          </div>
+        </article>
+
+        <article class="creative-card">
+          <div class="thumb"><span class="rank">10</span><img src="https://assets.douga-pro.com/shorts/QXmumOJBDqk/thumbnail.webp" alt="ウェブフリSNSマーケター広告サムネイル"></div>
+          <div class="creative-body">
+            <div class="creative-head">
+              <div>
+                <h3 class="creative-title">ウェブフリ | SNSマーケター適性訴求</h3>
+                <div class="tag-row"><span class="tag lav">フリーランス育成</span><span class="tag green">SNSマーケ</span><span class="tag">Shorts</span></div>
+              </div>
+              <div class="metric"><strong>3,329,038</strong>cost_difference</div>
+            </div>
+            <div class="columns">
+              <div class="box"><h3>フック</h3><p>「高卒でパソコンも持ってなかった俺でも」から、自分には無理という壁を下げる。</p></div>
+              <div class="box"><h3>素材</h3><p>低い自己評価、生活改善、診断結果「SNSマーケター」、コーチサポート。</p></div>
+            </div>
+            <div class="script"><h3>台本の流れ</h3><ol><li>コンプレックスを提示</li><li>3ヶ月/半年の成果</li><li>過去の悩み</li><li>診断でSNSマーケター適性を発見</li><li>自由な働き方へ</li></ol></div>
+            <div class="box"><h3>SNSタイプ診断への転用</h3><p>16タイプの名前を「結果」として見せる構成にぴったり。例: 「自分は発信向いてないと思ってたけど、診断したら“観測者タイプ”だった」など。</p></div>
+            <div class="links"><a href="https://www.youtube.com/watch?v=QXmumOJBDqk">広告を見る</a><a href="https://webfree-lp.com/house-lp30a/ytsh-e/">遷移先LP</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>SNSタイプ診断で作るなら</h2>
+      <div class="recommend-grid">
+        <article class="recommend">
+          <h3>1. 診断結果チラ見せ型</h3>
+          <p>冒頭で「あなた、もしかして“黒幕タイプ”かも」と見せ、結果カードをスマホ画面で一瞬出す。タイプ名の面白さで止める。</p>
+        </article>
+        <article class="recommend">
+          <h3>2. 伸びない理由の損フック型</h3>
+          <p>「毎日投稿してるのに、自分に合わない戦い方してない？」から入り、20問診断で向いている発信戦略がわかるとつなげる。</p>
+        </article>
+        <article class="recommend">
+          <h3>3. 街頭インタビュー風</h3>
+          <p>「SNS何タイプですか？」と聞き、相手がタイプ名を見て盛り上がる。広告感が薄く、オーガニックに寄せやすい。</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>制作メモ</h2>
+      <table class="matrix">
+        <thead>
+          <tr><th>要素</th><th>今回のトレンド</th><th>SNSタイプ診断での使い方</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>冒頭1秒</td><td>不安・損・対象者指名</td><td>「SNS伸びない人」「自分の発信迷子の人」「裏方タイプかも」</td></tr>
+          <tr><td>素材</td><td>スマホ画面、手元、街頭、生活Bロール、字幕</td><td>診断画面、質問を押す指、タイプカード、結果を友達に見せる場面</td></tr>
+          <tr><td>台本</td><td>悩みから入り、診断/アプリ/無料相談で解決</td><td>悩みから入り、20問診断、16タイプ、ロードマップ/LINE導線へ</td></tr>
+          <tr><td>数字</td><td>月収、時給、ポイント残高、求人数</td><td>20問、16タイプ、1分、4因子、あなた専用ロードマップ</td></tr>
+          <tr><td>注意点</td><td>煽りが強い広告も多い</td><td>収益断定より「向いている戦い方がわかる」に寄せる。信頼感を落とさない。</td></tr>
+        </tbody>
+      </table>
+      <p class="footer-note">注: DProのcost_differenceは推定広告費の増分で、実売上そのものではありません。LP本文は取得できたもののみ反映し、取得不可のLPは動画台本と遷移先URLから分析しています。</p>
+    </section>
+  </main>
+</body>
+</html>
